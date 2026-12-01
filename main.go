@@ -48,24 +48,29 @@ func main() {
 	shopGroup.GET("/index", func4, func5) // 拼接后：/shop/index
 
 	//http://127.0.0.1:8080/shop/index
+	//1.func3中无c.Abort()
 	//func1
 	//func2 before
 	//func3
 	//func4
 	//func5
 	//func2 after
-	//func3中c.Abort()
+
+	//2.func3中有c.Abort()
+
 	//func1
 	//func2 before
 	//func3
 	//func2 after
-    //func4 Set, func5 Get
+
+	//3.func4 Set, func5 Get，func3中无c.Abort()
+
 	//func1
 	//func2 before
 	//func3
 	//func4
 	//func5
-	//qiqi
+	//qiqi  // func5 Get到func4 Set的信息
 	//func2 after
 	r.Run(":8080")
 }
